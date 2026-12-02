@@ -13,7 +13,7 @@ const out = {
   version: pkg.version,
   count: PROFILES.length,
   profiles: PROFILES.map((p) => ({
-    id: p.id, cat: p.cat, brand: p.brand, name: p.name, spec: p.spec, kind: p.kind,
+    id: p.id, cat: p.cat, tag: p.tag ?? '', brand: p.brand, name: p.name, spec: p.spec, kind: p.kind,
     stroke: p.stroke ?? 4, fireN: p.fireN ?? [], ampsN: p.ampsN ?? [],
     w: p.w, sharp: p.sharp, rough: p.rough, noise: p.noise, drive: p.drive,
     lp: p.lp, res: p.res, whine: p.whine ?? null, el: p.el ?? null,

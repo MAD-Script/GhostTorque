@@ -1,6 +1,6 @@
 {
-  "name": "ev-engine",
-  "version": "0.2.0",
+  "name": "ghosttorque",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Engine sounds for silent EVs, driven by phone or ESP32 motion sensors.",

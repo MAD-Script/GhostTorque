@@ -177,8 +177,8 @@ private fun Chip(text: String, ok: Boolean = false) {
 private fun Header(ui: UiState, acc: Color) {
     Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
         Row {
-            Text("EV", fontWeight = FontWeight.SemiBold, fontSize = 18.sp, color = Color.White)
-            Text("Engine", fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = acc)
+            Text("Ghost", fontWeight = FontWeight.SemiBold, fontSize = 18.sp, color = Color.White)
+            Text("Torque", fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = acc)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Chip(ui.sensorLabel.ifEmpty { "–" }, ui.sensorOk)
@@ -266,7 +266,7 @@ private fun Seg(options: List<Pair<String, String>>, selected: String, acc: Colo
         for ((id, label) in options) {
             val on = id == selected
             Text(
-                label, textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold,
+                label, textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, maxLines = 1,
                 color = if (on) Color(0xFF1A1203) else MUTED,
                 modifier = Modifier.weight(1f).clip(RoundedCornerShape(9.dp)).background(if (on) acc else Color.Transparent).clickable { onPick(id) }.padding(vertical = 10.dp),
             )
@@ -278,14 +278,14 @@ private fun Seg(options: List<Pair<String, String>>, selected: String, acc: Colo
 private fun Picker(s: Settings, acc: Color) {
     var query by remember { mutableStateOf("") }
     Card {
-        Seg(listOf("all" to "All", "car" to "Cars", "bike" to "Bikes", "scifi" to "Sci-Fi"), s.cat, acc) { c -> Core.update { it.copy(cat = c) } }
+        Seg(listOf("all" to "All", "car" to "Cars", "bike" to "Bikes", "classic" to "Classic", "fun" to "Fun", "scifi" to "Sci-Fi"), s.cat, acc) { c -> Core.update { it.copy(cat = c) } }
         OutlinedTextField(
             value = query, onValueChange = { query = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
             placeholder = { Text("Search: Ducati, V8, boxer, Tron…") },
         )
         val q = query.trim().lowercase()
         val list = Profiles.list.filter { p ->
-            (s.cat == "all" || p.cat == s.cat) && (q.isEmpty() || "${p.brand} ${p.name} ${p.spec}".lowercase().contains(q))
+            (s.cat == "all" || p.cat == s.cat || p.tag == s.cat) && (q.isEmpty() || "${p.brand} ${p.name} ${p.spec}".lowercase().contains(q))
         }
         if (list.isEmpty()) Text("No match. Try “V8”, “Honda” or “Tron”.", color = MUTED)
         for (row in list.chunked(2)) {

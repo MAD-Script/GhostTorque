@@ -1,6 +1,6 @@
 // Network-first service worker: always tries the network, falls back to cache so the app
 // still opens offline (e.g. in a tunnel with no signal).
-const CACHE = 'ev-engine-v1';
+const CACHE = 'ghosttorque-v3';
 const SHELL = [
   './', 'index.html', 'css/styles.css', 'manifest.webmanifest', 'icons/icon.svg',
   'js/main.js', 'js/engine.js', 'js/vehicle.js', 'js/sensors.js', 'js/ble.js', 'js/profiles.js', 'js/ui.js',

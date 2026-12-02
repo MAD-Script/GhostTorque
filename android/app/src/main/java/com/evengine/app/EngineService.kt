@@ -44,7 +44,7 @@ class EngineService : Service() {
         val p = Profiles.byId(Core.settings.value.profile)
         val n = Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_launcher)
-            .setContentTitle("EV Engine running")
+            .setContentTitle("GhostTorque running")
             .setContentText("${p.brand} ${p.name}")
             .setContentIntent(open)
             .setOngoing(true)

@@ -1,4 +1,4 @@
-# EV Engine
+# GhostTorque
 
 Engine sounds for a silent EV or e-bike. A phone (or an ESP32 with an IMU) measures how you accelerate, and a
 live synthesizer plays the matching engine: cars, bikes and sci-fi.
@@ -9,7 +9,7 @@ live synthesizer plays the matching engine: cars, bikes and sci-fi.
 | Android app | `android/` | Native Kotlin app. Keeps playing with the screen off (foreground service). |
 | ESP32 firmware | `firmware/ev_engine_motion/` | MPU-6050/6500 over BLE, optional wheel-speed input. |
 | ESP32 debug sketch | `firmware/ev_engine_debug/` | Prints I2C scan, chip ID, live accel/gyro and BLE state to the Serial Monitor. |
-| Vehicle data | `profiles.json` (generated) | 31 sound recipes shared by the website and the Android app. |
+| Vehicle data | `profiles.json` (generated) | 61 sound recipes (cars, bikes, classics, fun machines, sci-fi) shared by the website and the Android app. |
 
 Sounds are synthesized live, not recorded. Names describe the engine character being imitated.
 

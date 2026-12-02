@@ -90,9 +90,9 @@ function renderGrid() {
   const q = $('#search').value.trim().toLowerCase();
   const catLabel = { car: 'car cars', bike: 'bike bikes motorcycle', scifi: 'sci-fi scifi tron' };
   const list = PROFILES.filter((p) => {
-    if (settings.cat !== 'all' && p.cat !== settings.cat) return false;
+    if (settings.cat !== 'all' && p.cat !== settings.cat && p.tag !== settings.cat) return false;
     if (!q) return true;
-    return `${p.brand} ${p.name} ${p.spec} ${catLabel[p.cat]}`.toLowerCase().includes(q);
+    return `${p.brand} ${p.name} ${p.spec} ${catLabel[p.cat]} ${p.tag || ''}`.toLowerCase().includes(q);
   });
   const grid = $('#grid');
   grid.innerHTML = '';

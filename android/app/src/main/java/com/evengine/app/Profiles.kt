@@ -15,7 +15,7 @@ class Electric(
 
 /** One vehicle sound recipe. Loaded from assets/profiles.json (exported from the website's profiles.js). */
 class Profile(
-    val id: String, val cat: String, val brand: String, val name: String, val spec: String,
+    val id: String, val cat: String, val tag: String, val brand: String, val name: String, val spec: String,
     val electric: Boolean, val stroke: Int,
     val fire: DoubleArray, val amps: DoubleArray,
     val w: Double, val sharp: Double, val rough: Double, val noise: Double, val drive: Double,
@@ -63,7 +63,7 @@ object Profiles {
             )
         }
         return Profile(
-            id = o.getString("id"), cat = o.getString("cat"), brand = o.getString("brand"),
+            id = o.getString("id"), cat = o.getString("cat"), tag = o.optString("tag", ""), brand = o.getString("brand"),
             name = o.getString("name"), spec = o.getString("spec"),
             electric = o.getString("kind") == "electric", stroke = o.optInt("stroke", 4),
             fire = o.optJSONArray("fireN").doubles(), amps = o.optJSONArray("ampsN").doubles(),

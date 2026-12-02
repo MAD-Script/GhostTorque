@@ -1,10 +1,11 @@
 {
- "version": "0.2.0",
- "count": 31,
+ "version": "0.3.0",
+ "count": 61,
  "profiles": [
   {
    "id": "civic-type-r",
    "cat": "car",
+   "tag": "",
    "brand": "Honda",
    "name": "Civic Type R",
    "spec": "Turbo inline-4",
@@ -51,6 +52,7 @@
   {
    "id": "s2000",
    "cat": "car",
+   "tag": "",
    "brand": "Honda",
    "name": "S2000",
    "spec": "VTEC inline-4, 9k rpm",
@@ -94,6 +96,7 @@
   {
    "id": "m3-e46",
    "cat": "car",
+   "tag": "",
    "brand": "BMW",
    "name": "M3 (E46)",
    "spec": "Inline-6",
@@ -141,6 +144,7 @@
   {
    "id": "gtr-r35",
    "cat": "car",
+   "tag": "",
    "brand": "Nissan",
    "name": "GT-R (R35)",
    "spec": "Twin-turbo V6",
@@ -191,6 +195,7 @@
   {
    "id": "mustang-gt",
    "cat": "car",
+   "tag": "",
    "brand": "Ford",
    "name": "Mustang GT",
    "spec": "Cross-plane V8",
@@ -242,6 +247,7 @@
   {
    "id": "hellcat",
    "cat": "car",
+   "tag": "",
    "brand": "Dodge",
    "name": "Challenger Hellcat",
    "spec": "Supercharged V8",
@@ -296,6 +302,7 @@
   {
    "id": "f458",
    "cat": "car",
+   "tag": "",
    "brand": "Ferrari",
    "name": "458 Italia",
    "spec": "Flat-plane V8",
@@ -347,6 +354,7 @@
   {
    "id": "huracan",
    "cat": "car",
+   "tag": "",
    "brand": "Lamborghini",
    "name": "Huracán",
    "spec": "V10",
@@ -402,6 +410,7 @@
   {
    "id": "aventador",
    "cat": "car",
+   "tag": "",
    "brand": "Lamborghini",
    "name": "Aventador",
    "spec": "V12",
@@ -461,6 +470,7 @@
   {
    "id": "f1-v10",
    "cat": "car",
+   "tag": "",
    "brand": "F1",
    "name": "V10 (2000s)",
    "spec": "Race V10, 18k rpm",
@@ -516,6 +526,7 @@
   {
    "id": "911-gt3",
    "cat": "car",
+   "tag": "",
    "brand": "Porsche",
    "name": "911 GT3",
    "spec": "Flat-6 boxer",
@@ -563,6 +574,7 @@
   {
    "id": "rx7",
    "cat": "car",
+   "tag": "",
    "brand": "Mazda",
    "name": "RX-7",
    "spec": "Twin-rotor Wankel",
@@ -606,6 +618,7 @@
   {
    "id": "wrx",
    "cat": "car",
+   "tag": "",
    "brand": "Subaru",
    "name": "WRX STI",
    "spec": "Boxer rumble",
@@ -652,6 +665,7 @@
   {
    "id": "panigale-v4",
    "cat": "bike",
+   "tag": "",
    "brand": "Ducati",
    "name": "Panigale V4",
    "spec": "Twin-pulse V4",
@@ -695,6 +709,7 @@
   {
    "id": "ducati-ltwin",
    "cat": "bike",
+   "tag": "",
    "brand": "Ducati",
    "name": "1299 / Monster",
    "spec": "90° L-twin",
@@ -734,6 +749,7 @@
   {
    "id": "big-bang-v4",
    "cat": "bike",
+   "tag": "",
    "brand": "MotoGP",
    "name": "Big-bang V4",
    "spec": "Race V4 firing together",
@@ -777,6 +793,7 @@
   {
    "id": "fireblade",
    "cat": "bike",
+   "tag": "",
    "brand": "Honda",
    "name": "CBR1000RR-R",
    "spec": "Inline-4, 14k rpm",
@@ -820,6 +837,7 @@
   {
    "id": "africa-twin",
    "cat": "bike",
+   "tag": "",
    "brand": "Honda",
    "name": "Africa Twin",
    "spec": "270° parallel twin",
@@ -859,6 +877,7 @@
   {
    "id": "goldwing",
    "cat": "bike",
+   "tag": "",
    "brand": "Honda",
    "name": "Gold Wing",
    "spec": "Flat-6 tourer",
@@ -906,6 +925,7 @@
   {
    "id": "super-cub",
    "cat": "bike",
+   "tag": "",
    "brand": "Honda",
    "name": "Super Cub",
    "spec": "Single-cylinder thumper",
@@ -943,6 +963,7 @@
   {
    "id": "cr250-2t",
    "cat": "bike",
+   "tag": "",
    "brand": "Honda",
    "name": "CR250 2-stroke",
    "spec": "Two-stroke single",
@@ -980,6 +1001,7 @@
   {
    "id": "harley-v2",
    "cat": "bike",
+   "tag": "",
    "brand": "Harley-Davidson",
    "name": "Milwaukee V-twin",
    "spec": "45° V-twin, potato-potato",
@@ -1019,6 +1041,7 @@
   {
    "id": "r1-crossplane",
    "cat": "bike",
+   "tag": "",
    "brand": "Yamaha",
    "name": "YZF-R1",
    "spec": "Cross-plane inline-4",
@@ -1062,6 +1085,7 @@
   {
    "id": "h2-supercharged",
    "cat": "bike",
+   "tag": "",
    "brand": "Kawasaki",
    "name": "Ninja H2",
    "spec": "Supercharged inline-4",
@@ -1108,6 +1132,7 @@
   {
    "id": "speed-triple",
    "cat": "bike",
+   "tag": "",
    "brand": "Triumph",
    "name": "Speed Triple",
    "spec": "T-plane triple",
@@ -1149,6 +1174,7 @@
   {
    "id": "bmw-boxer",
    "cat": "bike",
+   "tag": "",
    "brand": "BMW",
    "name": "R 1250 GS",
    "spec": "Boxer twin",
@@ -1188,6 +1214,7 @@
   {
    "id": "tron-legacy",
    "cat": "scifi",
+   "tag": "",
    "brand": "Tron",
    "name": "Legacy Light Cycle",
    "spec": "Glassy harmonic whine",
@@ -1247,6 +1274,7 @@
   {
    "id": "tron-1982",
    "cat": "scifi",
+   "tag": "",
    "brand": "Tron",
    "name": "Classic Light Cycle",
    "spec": "Buzzy square-wave hum",
@@ -1306,6 +1334,7 @@
   {
    "id": "speeder",
    "cat": "scifi",
+   "tag": "",
    "brand": "Sci-Fi",
    "name": "Hover Speeder",
    "spec": "Turbulent repulsor drone",
@@ -1363,6 +1392,7 @@
   {
    "id": "turbine",
    "cat": "scifi",
+   "tag": "",
    "brand": "Sci-Fi",
    "name": "Jet Turbine",
    "spec": "Spool-up whine and roar",
@@ -1418,6 +1448,7 @@
   {
    "id": "spinner",
    "cat": "scifi",
+   "tag": "",
    "brand": "Sci-Fi",
    "name": "Blade Runner Spinner",
    "spec": "Slow pulsing saw drone",
@@ -1472,6 +1503,1409 @@
    "idle": 700,
    "redline": 9000,
    "vmax": 200,
+   "gears": 1
+  },
+  {
+   "id": "bac-mono",
+   "cat": "car",
+   "tag": "",
+   "brand": "BAC",
+   "name": "Mono",
+   "spec": "Race-bred NA inline-4",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.25,
+    0.5,
+    0.75
+   ],
+   "ampsN": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "w": 0.14,
+   "sharp": 0.75,
+   "rough": 0.06,
+   "noise": 0.55,
+   "drive": 2.8,
+   "lp": [
+    1000,
+    9000
+   ],
+   "res": {
+    "f": 480,
+    "q": 1.8,
+    "gain": 8
+   },
+   "whine": {
+    "ratio": 8,
+    "level": 0.05
+   },
+   "el": null,
+   "pops": 0.6,
+   "inertia": 0.06,
+   "idle": 1500,
+   "redline": 8000,
+   "vmax": 275,
+   "gears": 6
+  },
+  {
+   "id": "bmw-m1",
+   "cat": "car",
+   "tag": "classic",
+   "brand": "BMW",
+   "name": "M1 Procar",
+   "spec": "Race inline-6, 9k rpm",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.16666666666666666,
+    0.3333333333333333,
+    0.5,
+    0.6666666666666666,
+    0.8333333333333334
+   ],
+   "ampsN": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "w": 0.1,
+   "sharp": 0.8,
+   "rough": 0.04,
+   "noise": 0.4,
+   "drive": 2.4,
+   "lp": [
+    1000,
+    9500
+   ],
+   "res": {
+    "f": 420,
+    "q": 1.7,
+    "gain": 7
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0.5,
+   "inertia": 0.06,
+   "idle": 1800,
+   "redline": 9000,
+   "vmax": 300,
+   "gears": 5
+  },
+  {
+   "id": "quattro-s1",
+   "cat": "car",
+   "tag": "fun",
+   "brand": "Audi",
+   "name": "Quattro S1 (Group B)",
+   "spec": "Anti-lag turbo inline-5",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8
+   ],
+   "ampsN": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "w": 0.13,
+   "sharp": 0.8,
+   "rough": 0.22,
+   "noise": 0.75,
+   "drive": 3.6,
+   "lp": [
+    700,
+    5500
+   ],
+   "res": {
+    "f": 300,
+    "q": 1.6,
+    "gain": 8
+   },
+   "whine": {
+    "ratio": 14,
+    "level": 0.09
+   },
+   "el": null,
+   "pops": 1,
+   "inertia": 0.08,
+   "idle": 1100,
+   "redline": 7500,
+   "vmax": 230,
+   "gears": 5
+  },
+  {
+   "id": "three-pot",
+   "cat": "car",
+   "tag": "",
+   "brand": "Hatchback",
+   "name": "1.0 Three-cylinder",
+   "spec": "Turbo triple, thrummy",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.3333333333333333,
+    0.6666666666666666
+   ],
+   "ampsN": [
+    1,
+    1,
+    1
+   ],
+   "w": 0.2,
+   "sharp": 0.3,
+   "rough": 0.1,
+   "noise": 0.35,
+   "drive": 2.2,
+   "lp": [
+    500,
+    3500
+   ],
+   "res": {
+    "f": 200,
+    "q": 1.2,
+    "gain": 6
+   },
+   "whine": {
+    "ratio": 11,
+    "level": 0.04
+   },
+   "el": null,
+   "pops": 0.3,
+   "inertia": 0.1,
+   "idle": 850,
+   "redline": 6500,
+   "vmax": 190,
+   "gears": 5
+  },
+  {
+   "id": "diesel-hatch",
+   "cat": "car",
+   "tag": "",
+   "brand": "Diesel",
+   "name": "Turbo-diesel hatch",
+   "spec": "Inline-4 clatter",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.25,
+    0.5,
+    0.75
+   ],
+   "ampsN": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "w": 0.1,
+   "sharp": 0.9,
+   "rough": 0.12,
+   "noise": 0.8,
+   "drive": 3,
+   "lp": [
+    400,
+    2200
+   ],
+   "res": {
+    "f": 150,
+    "q": 1,
+    "gain": 8
+   },
+   "whine": {
+    "ratio": 10,
+    "level": 0.05
+   },
+   "el": null,
+   "pops": 0,
+   "inertia": 0.2,
+   "idle": 800,
+   "redline": 4800,
+   "vmax": 210,
+   "gears": 6
+  },
+  {
+   "id": "diesel-truck",
+   "cat": "car",
+   "tag": "fun",
+   "brand": "Diesel",
+   "name": "Big-rig inline-6",
+   "spec": "Heavy truck diesel",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.16666666666666666,
+    0.3333333333333333,
+    0.5,
+    0.6666666666666666,
+    0.8333333333333334
+   ],
+   "ampsN": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "w": 0.09,
+   "sharp": 0.9,
+   "rough": 0.1,
+   "noise": 0.85,
+   "drive": 3,
+   "lp": [
+    350,
+    1800
+   ],
+   "res": {
+    "f": 90,
+    "q": 1,
+    "gain": 9
+   },
+   "whine": {
+    "ratio": 11,
+    "level": 0.1
+   },
+   "el": null,
+   "pops": 0,
+   "inertia": 0.4,
+   "idle": 600,
+   "redline": 2800,
+   "vmax": 130,
+   "gears": 8
+  },
+  {
+   "id": "model-t",
+   "cat": "car",
+   "tag": "classic",
+   "brand": "Ford",
+   "name": "Model T",
+   "spec": "1920s side-valve four",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.25,
+    0.5,
+    0.75
+   ],
+   "ampsN": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "w": 0.22,
+   "sharp": 0.1,
+   "rough": 0.2,
+   "noise": 0.3,
+   "drive": 1.4,
+   "lp": [
+    250,
+    1400
+   ],
+   "res": {
+    "f": 100,
+    "q": 0.9,
+    "gain": 5
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0,
+   "inertia": 0.3,
+   "idle": 450,
+   "redline": 2400,
+   "vmax": 70,
+   "gears": 2
+  },
+  {
+   "id": "beetle",
+   "cat": "car",
+   "tag": "classic",
+   "brand": "Volkswagen",
+   "name": "Beetle",
+   "spec": "Air-cooled flat-4",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.25,
+    0.5,
+    0.75
+   ],
+   "ampsN": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "w": 0.18,
+   "sharp": 0.3,
+   "rough": 0.14,
+   "noise": 0.4,
+   "drive": 2,
+   "lp": [
+    350,
+    2200
+   ],
+   "res": {
+    "f": 140,
+    "q": 1.1,
+    "gain": 6
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0.5,
+   "inertia": 0.16,
+   "idle": 800,
+   "redline": 5000,
+   "vmax": 120,
+   "gears": 4
+  },
+  {
+   "id": "mini-cooper",
+   "cat": "car",
+   "tag": "classic",
+   "brand": "Mini",
+   "name": "Cooper S",
+   "spec": "1960s A-series four",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.25,
+    0.5,
+    0.75
+   ],
+   "ampsN": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "w": 0.17,
+   "sharp": 0.5,
+   "rough": 0.1,
+   "noise": 0.4,
+   "drive": 2.4,
+   "lp": [
+    500,
+    3600
+   ],
+   "res": {
+    "f": 230,
+    "q": 1.3,
+    "gain": 6
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0.5,
+   "inertia": 0.1,
+   "idle": 900,
+   "redline": 6500,
+   "vmax": 135,
+   "gears": 4
+  },
+  {
+   "id": "e-type",
+   "cat": "car",
+   "tag": "classic",
+   "brand": "Jaguar",
+   "name": "E-Type",
+   "spec": "XK straight-six",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.16666666666666666,
+    0.3333333333333333,
+    0.5,
+    0.6666666666666666,
+    0.8333333333333334
+   ],
+   "ampsN": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "w": 0.12,
+   "sharp": 0.35,
+   "rough": 0.05,
+   "noise": 0.3,
+   "drive": 1.9,
+   "lp": [
+    450,
+    3600
+   ],
+   "res": {
+    "f": 160,
+    "q": 1.2,
+    "gain": 7
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0.4,
+   "inertia": 0.16,
+   "idle": 750,
+   "redline": 5500,
+   "vmax": 240,
+   "gears": 4
+  },
+  {
+   "id": "cobra-427",
+   "cat": "car",
+   "tag": "classic",
+   "brand": "Shelby",
+   "name": "Cobra 427",
+   "spec": "Big-block V8",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875
+   ],
+   "ampsN": [
+    1,
+    0.62,
+    0.95,
+    0.7,
+    1,
+    0.62,
+    0.95,
+    0.7
+   ],
+   "w": 0.085,
+   "sharp": 0.5,
+   "rough": 0.2,
+   "noise": 0.5,
+   "drive": 3.4,
+   "lp": [
+    350,
+    3200
+   ],
+   "res": {
+    "f": 80,
+    "q": 1,
+    "gain": 10
+   },
+   "whine": null,
+   "el": null,
+   "pops": 1,
+   "inertia": 0.3,
+   "idle": 700,
+   "redline": 6500,
+   "vmax": 260,
+   "gears": 4
+  },
+  {
+   "id": "ferrari-250-gto",
+   "cat": "car",
+   "tag": "classic",
+   "brand": "Ferrari",
+   "name": "250 GTO",
+   "spec": "Colombo V12",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.08333333333333333,
+    0.16666666666666666,
+    0.25,
+    0.3333333333333333,
+    0.4166666666666667,
+    0.5,
+    0.5833333333333334,
+    0.6666666666666666,
+    0.75,
+    0.8333333333333334,
+    0.9166666666666666
+   ],
+   "ampsN": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "w": 0.06,
+   "sharp": 0.55,
+   "rough": 0.05,
+   "noise": 0.3,
+   "drive": 2,
+   "lp": [
+    600,
+    6200
+   ],
+   "res": {
+    "f": 280,
+    "q": 1.4,
+    "gain": 7
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0.5,
+   "inertia": 0.12,
+   "idle": 900,
+   "redline": 7500,
+   "vmax": 280,
+   "gears": 5
+  },
+  {
+   "id": "911-aircooled",
+   "cat": "car",
+   "tag": "classic",
+   "brand": "Porsche",
+   "name": "911 (air-cooled)",
+   "spec": "Flat-6 with cooling fan",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.16666666666666666,
+    0.3333333333333333,
+    0.5,
+    0.6666666666666666,
+    0.8333333333333334
+   ],
+   "ampsN": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "w": 0.11,
+   "sharp": 0.4,
+   "rough": 0.08,
+   "noise": 0.45,
+   "drive": 2.3,
+   "lp": [
+    500,
+    4200
+   ],
+   "res": {
+    "f": 200,
+    "q": 1.2,
+    "gain": 6
+   },
+   "whine": {
+    "ratio": 3.5,
+    "level": 0.05
+   },
+   "el": null,
+   "pops": 0.3,
+   "inertia": 0.12,
+   "idle": 850,
+   "redline": 6800,
+   "vmax": 250,
+   "gears": 5
+  },
+  {
+   "id": "charger-hemi",
+   "cat": "car",
+   "tag": "classic",
+   "brand": "Dodge",
+   "name": "Charger R/T",
+   "spec": "426 Hemi V8",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875
+   ],
+   "ampsN": [
+    1,
+    0.65,
+    0.95,
+    0.7,
+    1,
+    0.65,
+    0.95,
+    0.7
+   ],
+   "w": 0.085,
+   "sharp": 0.45,
+   "rough": 0.2,
+   "noise": 0.45,
+   "drive": 3.2,
+   "lp": [
+    380,
+    3000
+   ],
+   "res": {
+    "f": 90,
+    "q": 1,
+    "gain": 9
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0.8,
+   "inertia": 0.3,
+   "idle": 650,
+   "redline": 5800,
+   "vmax": 220,
+   "gears": 3
+  },
+  {
+   "id": "2cv",
+   "cat": "car",
+   "tag": "classic",
+   "brand": "Citroën",
+   "name": "2CV",
+   "spec": "Air-cooled flat-twin",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.5
+   ],
+   "ampsN": [
+    1,
+    1
+   ],
+   "w": 0.2,
+   "sharp": 0.3,
+   "rough": 0.18,
+   "noise": 0.4,
+   "drive": 1.8,
+   "lp": [
+    300,
+    1800
+   ],
+   "res": {
+    "f": 130,
+    "q": 1,
+    "gain": 5
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0.2,
+   "inertia": 0.12,
+   "idle": 700,
+   "redline": 4500,
+   "vmax": 110,
+   "gears": 4
+  },
+  {
+   "id": "stratos",
+   "cat": "car",
+   "tag": "classic",
+   "brand": "Lancia",
+   "name": "Stratos",
+   "spec": "Dino V6 rally legend",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.16666666666666666,
+    0.3333333333333333,
+    0.5,
+    0.6666666666666666,
+    0.8333333333333334
+   ],
+   "ampsN": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "w": 0.11,
+   "sharp": 0.6,
+   "rough": 0.05,
+   "noise": 0.35,
+   "drive": 2.4,
+   "lp": [
+    800,
+    7000
+   ],
+   "res": {
+    "f": 360,
+    "q": 1.6,
+    "gain": 7
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0.6,
+   "inertia": 0.08,
+   "idle": 1000,
+   "redline": 8000,
+   "vmax": 230,
+   "gears": 5
+  },
+  {
+   "id": "bullet-350",
+   "cat": "bike",
+   "tag": "classic",
+   "brand": "Royal Enfield",
+   "name": "Bullet 350",
+   "spec": "Classic long-stroke single",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0
+   ],
+   "ampsN": [
+    1
+   ],
+   "w": 0.12,
+   "sharp": 0.3,
+   "rough": 0.14,
+   "noise": 0.35,
+   "drive": 2.3,
+   "lp": [
+    300,
+    2200
+   ],
+   "res": {
+    "f": 110,
+    "q": 1.1,
+    "gain": 9
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0.6,
+   "inertia": 0.2,
+   "idle": 800,
+   "redline": 5500,
+   "vmax": 115,
+   "gears": 4
+  },
+  {
+   "id": "bonneville",
+   "cat": "bike",
+   "tag": "classic",
+   "brand": "Triumph",
+   "name": "Bonneville T120",
+   "spec": "360° parallel twin",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.5
+   ],
+   "ampsN": [
+    1,
+    1
+   ],
+   "w": 0.16,
+   "sharp": 0.4,
+   "rough": 0.1,
+   "noise": 0.3,
+   "drive": 2.3,
+   "lp": [
+    350,
+    3200
+   ],
+   "res": {
+    "f": 140,
+    "q": 1.1,
+    "gain": 8
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0.6,
+   "inertia": 0.12,
+   "idle": 1000,
+   "redline": 7000,
+   "vmax": 185,
+   "gears": 4
+  },
+  {
+   "id": "cb750-four",
+   "cat": "bike",
+   "tag": "classic",
+   "brand": "Honda",
+   "name": "CB750 Four",
+   "spec": "1969 inline-4",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.25,
+    0.5,
+    0.75
+   ],
+   "ampsN": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "w": 0.16,
+   "sharp": 0.45,
+   "rough": 0.05,
+   "noise": 0.3,
+   "drive": 2.1,
+   "lp": [
+    500,
+    4800
+   ],
+   "res": {
+    "f": 280,
+    "q": 1.3,
+    "gain": 6
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0.5,
+   "inertia": 0.09,
+   "idle": 1100,
+   "redline": 8500,
+   "vmax": 195,
+   "gears": 5
+  },
+  {
+   "id": "cbx-1000",
+   "cat": "bike",
+   "tag": "classic",
+   "brand": "Honda",
+   "name": "CBX 1000",
+   "spec": "Six-cylinder scream",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.16666666666666666,
+    0.3333333333333333,
+    0.5,
+    0.6666666666666666,
+    0.8333333333333334
+   ],
+   "ampsN": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "w": 0.12,
+   "sharp": 0.5,
+   "rough": 0.03,
+   "noise": 0.28,
+   "drive": 2,
+   "lp": [
+    700,
+    8200
+   ],
+   "res": {
+    "f": 380,
+    "q": 1.5,
+    "gain": 7
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0.5,
+   "inertia": 0.08,
+   "idle": 1200,
+   "redline": 9500,
+   "vmax": 220,
+   "gears": 5
+  },
+  {
+   "id": "h1-mach3",
+   "cat": "bike",
+   "tag": "classic",
+   "brand": "Kawasaki",
+   "name": "H1 Mach III",
+   "spec": "500cc two-stroke triple",
+   "kind": "engine",
+   "stroke": 2,
+   "fireN": [
+    0,
+    0.3333333333333333,
+    0.6666666666666666
+   ],
+   "ampsN": [
+    1,
+    1,
+    1
+   ],
+   "w": 0.22,
+   "sharp": 0.8,
+   "rough": 0.14,
+   "noise": 0.7,
+   "drive": 3.4,
+   "lp": [
+    700,
+    6200
+   ],
+   "res": {
+    "f": 480,
+    "q": 1.8,
+    "gain": 9
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0.7,
+   "inertia": 0.06,
+   "idle": 1500,
+   "redline": 8000,
+   "vmax": 190,
+   "gears": 5
+  },
+  {
+   "id": "rd350",
+   "cat": "bike",
+   "tag": "classic",
+   "brand": "Yamaha",
+   "name": "RD350",
+   "spec": "Two-stroke twin",
+   "kind": "engine",
+   "stroke": 2,
+   "fireN": [
+    0,
+    0.5
+   ],
+   "ampsN": [
+    1,
+    1
+   ],
+   "w": 0.2,
+   "sharp": 0.8,
+   "rough": 0.12,
+   "noise": 0.65,
+   "drive": 3.2,
+   "lp": [
+    700,
+    6000
+   ],
+   "res": {
+    "f": 450,
+    "q": 1.7,
+    "gain": 9
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0.7,
+   "inertia": 0.05,
+   "idle": 1500,
+   "redline": 9000,
+   "vmax": 170,
+   "gears": 6
+  },
+  {
+   "id": "le-mans",
+   "cat": "bike",
+   "tag": "classic",
+   "brand": "Moto Guzzi",
+   "name": "Le Mans",
+   "spec": "Transverse 90° V-twin",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.375
+   ],
+   "ampsN": [
+    1,
+    1
+   ],
+   "w": 0.15,
+   "sharp": 0.3,
+   "rough": 0.12,
+   "noise": 0.35,
+   "drive": 2.5,
+   "lp": [
+    300,
+    2600
+   ],
+   "res": {
+    "f": 100,
+    "q": 1,
+    "gain": 9
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0.6,
+   "inertia": 0.14,
+   "idle": 900,
+   "redline": 7500,
+   "vmax": 210,
+   "gears": 5
+  },
+  {
+   "id": "black-shadow",
+   "cat": "bike",
+   "tag": "classic",
+   "brand": "Vincent",
+   "name": "Black Shadow",
+   "spec": "50° V-twin",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.5694444444444444
+   ],
+   "ampsN": [
+    1,
+    1
+   ],
+   "w": 0.12,
+   "sharp": 0.35,
+   "rough": 0.18,
+   "noise": 0.4,
+   "drive": 2.6,
+   "lp": [
+    300,
+    2400
+   ],
+   "res": {
+    "f": 90,
+    "q": 1,
+    "gain": 10
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0.8,
+   "inertia": 0.22,
+   "idle": 700,
+   "redline": 5800,
+   "vmax": 200,
+   "gears": 4
+  },
+  {
+   "id": "vespa-2t",
+   "cat": "bike",
+   "tag": "classic",
+   "brand": "Vespa",
+   "name": "Scooter 2-stroke",
+   "spec": "Ring-ding single",
+   "kind": "engine",
+   "stroke": 2,
+   "fireN": [
+    0
+   ],
+   "ampsN": [
+    1
+   ],
+   "w": 0.22,
+   "sharp": 0.7,
+   "rough": 0.15,
+   "noise": 0.5,
+   "drive": 2.6,
+   "lp": [
+    600,
+    4200
+   ],
+   "res": {
+    "f": 330,
+    "q": 1.5,
+    "gain": 8
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0.2,
+   "inertia": 0.08,
+   "idle": 1800,
+   "redline": 6500,
+   "vmax": 85,
+   "gears": 4
+  },
+  {
+   "id": "steam-loco",
+   "cat": "car",
+   "tag": "fun",
+   "brand": "Rails",
+   "name": "Steam locomotive",
+   "spec": "Chuff-chuff-chuff",
+   "kind": "engine",
+   "stroke": 2,
+   "fireN": [
+    0,
+    0.25,
+    0.5,
+    0.75
+   ],
+   "ampsN": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "w": 0.07,
+   "sharp": 0.6,
+   "rough": 0.25,
+   "noise": 2.6,
+   "drive": 2.2,
+   "lp": [
+    450,
+    2600
+   ],
+   "res": {
+    "f": 140,
+    "q": 0.9,
+    "gain": 6
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0,
+   "inertia": 0.5,
+   "idle": 70,
+   "redline": 420,
+   "vmax": 160,
+   "gears": 1
+  },
+  {
+   "id": "radial-plane",
+   "cat": "car",
+   "tag": "fun",
+   "brand": "Aviation",
+   "name": "Radial prop plane",
+   "spec": "9-cylinder radial",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.1111111111111111,
+    0.2222222222222222,
+    0.3333333333333333,
+    0.4444444444444444,
+    0.5555555555555556,
+    0.6666666666666666,
+    0.7777777777777778,
+    0.8888888888888888
+   ],
+   "ampsN": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "w": 0.09,
+   "sharp": 0.25,
+   "rough": 0.2,
+   "noise": 0.5,
+   "drive": 2.2,
+   "lp": [
+    300,
+    1800
+   ],
+   "res": {
+    "f": 140,
+    "q": 1,
+    "gain": 7
+   },
+   "whine": {
+    "ratio": 1,
+    "level": 0.1
+   },
+   "el": null,
+   "pops": 0.3,
+   "inertia": 0.45,
+   "idle": 650,
+   "redline": 2700,
+   "vmax": 300,
+   "gears": 1
+  },
+  {
+   "id": "farm-tractor",
+   "cat": "car",
+   "tag": "fun",
+   "brand": "Farm",
+   "name": "Two-cylinder tractor",
+   "spec": "Uneven pop-pop-pop",
+   "kind": "engine",
+   "stroke": 4,
+   "fireN": [
+    0,
+    0.25
+   ],
+   "ampsN": [
+    1,
+    1
+   ],
+   "w": 0.14,
+   "sharp": 0.4,
+   "rough": 0.2,
+   "noise": 0.4,
+   "drive": 2,
+   "lp": [
+    250,
+    1200
+   ],
+   "res": {
+    "f": 70,
+    "q": 1,
+    "gain": 8
+   },
+   "whine": null,
+   "el": null,
+   "pops": 0,
+   "inertia": 0.5,
+   "idle": 450,
+   "redline": 1500,
+   "vmax": 45,
+   "gears": 4
+  },
+  {
+   "id": "alien",
+   "cat": "scifi",
+   "tag": "fun",
+   "brand": "Sci-Fi",
+   "name": "Alien Hive",
+   "spec": "Warbling inhuman drone",
+   "kind": "electric",
+   "stroke": 4,
+   "fireN": [],
+   "ampsN": [],
+   "w": 0,
+   "sharp": 0,
+   "rough": 0,
+   "noise": 0,
+   "drive": 1.6,
+   "lp": [
+    1500,
+    6000
+   ],
+   "res": {
+    "f": 600,
+    "q": 2,
+    "gain": 6
+   },
+   "whine": null,
+   "el": {
+    "f0": [
+     60,
+     900
+    ],
+    "curve": 0.7,
+    "h": [
+     1,
+     0.2,
+     0.8,
+     0.1,
+     0.5,
+     0.35,
+     0.15,
+     0.6
+    ],
+    "spread": 0.03,
+    "trem": [
+     5.5,
+     0.45
+    ],
+    "buzz": [
+     23,
+     0.35
+    ],
+    "whoosh": 0.3
+   },
+   "pops": 0,
+   "inertia": 0.15,
+   "idle": 700,
+   "redline": 9000,
+   "vmax": 240,
+   "gears": 1
+  },
+  {
+   "id": "hyperdrive",
+   "cat": "scifi",
+   "tag": "fun",
+   "brand": "Sci-Fi",
+   "name": "Hyperdrive",
+   "spec": "Rising warp whine",
+   "kind": "electric",
+   "stroke": 4,
+   "fireN": [],
+   "ampsN": [],
+   "w": 0,
+   "sharp": 0,
+   "rough": 0,
+   "noise": 0,
+   "drive": 1.3,
+   "lp": [
+    2500,
+    9000
+   ],
+   "res": {
+    "f": 1200,
+    "q": 1.3,
+    "gain": 4
+   },
+   "whine": null,
+   "el": {
+    "f0": [
+     200,
+     2400
+    ],
+    "curve": 1.4,
+    "h": [
+     1,
+     0.8,
+     0.6,
+     0.45,
+     0.3,
+     0.2,
+     0.14,
+     0.1,
+     0.07,
+     0.05
+    ],
+    "spread": 0.01,
+    "trem": [
+     11,
+     0.15
+    ],
+    "buzz": [
+     0,
+     0
+    ],
+    "whoosh": 0.35
+   },
+   "pops": 0,
+   "inertia": 0.18,
+   "idle": 600,
+   "redline": 10000,
+   "vmax": 280,
    "gears": 1
   }
  ]

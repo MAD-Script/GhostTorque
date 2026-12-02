@@ -1,6 +1,6 @@
 {
-  "name": "EV Engine",
-  "short_name": "EV Engine",
+  "name": "GhostTorque",
+  "short_name": "GhostTorque",
   "description": "Engine sounds for silent EVs, driven by phone or ESP32 motion sensors.",
   "start_url": "./index.html",
   "scope": "./",
