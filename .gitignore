@@ -1,1 +1,21 @@
+node_modules/
+.vercel/
+.claude/settings.local.json
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+*.apk
+*.aab
+*.keystore
+
+# Arduino build output
+firmware/**/build/
+
+.DS_Store
+Thumbs.db
 /.claude

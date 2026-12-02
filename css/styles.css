@@ -95,6 +95,9 @@ input[type="number"] { width: 100%; padding: 9px 12px; border-radius: 10px; bord
 input[type="number"]:focus { border-color: var(--accent); }
 input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; }
 
+.diag { margin-top: 12px; color: var(--muted); font-size: 13px; }
+.diag summary { cursor: pointer; }
+.diag pre { margin: 8px 0 0; padding: 10px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; white-space: pre-wrap; word-break: break-word; font: 12px/1.5 ui-monospace, Consolas, monospace; max-height: 220px; overflow: auto; color: var(--text); }
 .live { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 14px; }
 .meter { position: relative; height: 30px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
 .meter::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line); }

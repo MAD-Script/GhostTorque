@@ -137,6 +137,10 @@ void setup() {
   Serial.begin(115200);
   Wire.begin(PIN_SDA, PIN_SCL);
   Wire.setClock(400000);
+  Wire.beginTransmission(MPU_ADDR);
+  if (Wire.endTransmission() != 0) {
+    Serial.printf("!! No MPU found at 0x%02X on SDA=%d SCL=%d. Flash firmware/ev_engine_debug to diagnose wiring.\n", MPU_ADDR, PIN_SDA, PIN_SCL);
+  }
   mpuInit();
   calibrateGyro();
 
@@ -184,7 +188,11 @@ void loop() {
   if (!connected) return;
 
   int16_t r[6];
-  if (!mpuReadRaw(r)) return;
+  if (!mpuReadRaw(r)) {
+    static uint32_t lastWarn = 0;
+    if (millis() - lastWarn > 2000) { lastWarn = millis(); Serial.println("MPU read failed (I2C). Check wiring."); }
+    return;
+  }
 
   Packet p;
   p.ax = (int16_t)lroundf(r[0] * 1000.0f / ACC_LSB_PER_G);

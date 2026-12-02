@@ -156,19 +156,35 @@ $('#srcSeg').addEventListener('click', (e) => {
   if (b) setSource(b.dataset.src);
 });
 
+const diagLines = [];
+function diag(msg) {
+  const t = new Date().toLocaleTimeString();
+  diagLines.push(`${t}  ${msg}`);
+  if (diagLines.length > 60) diagLines.shift();
+  const box = $('#diag');
+  box.textContent = diagLines.join('\n');
+  box.scrollTop = box.scrollHeight;
+}
+diag(`Secure context (HTTPS/localhost): ${window.isSecureContext ? 'YES' : 'NO  <- Web Bluetooth and motion sensors are blocked on plain http:// addresses'}`);
+diag(`Web Bluetooth available: ${bleSupported() ? 'YES' : 'NO  <- use Chrome on Android / desktop (not iPhone Safari, Firefox, or in-app browsers)'}`);
+diag(`Browser: ${navigator.userAgent.replace(/\s+/g, ' ').slice(0, 90)}`);
+
 $('#btnBle').addEventListener('click', async () => {
+  $('#diagBox').open = true;
   if (!bleSupported()) {
-    toast('Web Bluetooth needs Chrome on Android/desktop, served over HTTPS or localhost.', 6000);
+    diag('Cannot connect: navigator.bluetooth is missing in this browser/page.');
+    toast('Web Bluetooth is unavailable here. Open the diagnostics below.', 6000);
     return;
   }
   hub.detach();
-  const src = new BleSource((s) => hub.ingest(s), (st) => { bleState = st; });
+  const src = new BleSource((s) => hub.ingest(s), (st) => { bleState = st; diag(`state: ${st}`); }, diag);
   hub.attach(src);
   try {
     await src.start();
-    toast('ESP32-C3 connected');
+    toast('ESP32 connected');
   } catch (e) {
     bleState = 'off';
+    diag(`ERROR ${e.name}: ${e.message}`);
     if (e.name !== 'NotFoundError') toast(e.message, 5000); // NotFoundError = user closed the chooser
   }
 });
