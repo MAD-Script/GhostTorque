@@ -19,3 +19,4 @@ firmware/**/build/
 .DS_Store
 Thumbs.db
 /.claude
+Errors.md

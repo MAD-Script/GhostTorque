@@ -3,7 +3,7 @@ name: Android APK
 on:
   push:
     branches: [main]
-    paths: ['android/**', '.github/workflows/android.yml']
+    paths: ['android/**', 'profiles.json', '.github/workflows/android.yml']
     tags: ['v*']
   workflow_dispatch:
 
@@ -15,22 +15,46 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
+
+      # ubuntu-latest already ships the Android SDK (ANDROID_HOME). Just accept its licenses.
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
+
       - name: Build debug APK
         run: gradle -p android assembleDebug --stacktrace
+
+      - name: Name the APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk ev-engine.apk
+
       - uses: actions/upload-artifact@v4
         with:
-          name: ev-engine-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-      - name: Attach APK to the release (tags only)
+          name: ev-engine-apk
+          path: ev-engine.apk
+
+      # Tagged versions (v0.2.0 ...) become normal releases.
+      - name: Publish release for a version tag
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: android/app/build/outputs/apk/debug/app-debug.apk
+          files: ev-engine.apk
+          generate_release_notes: true
+
+      # Every push to main refreshes a rolling "latest" pre-release, so there is always a download.
+      - name: Update rolling "latest" release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest build (main)
+          prerelease: true
+          files: ev-engine.apk
+          body: Automatic debug build of the newest commit on main. For stable versions see the tagged releases.
