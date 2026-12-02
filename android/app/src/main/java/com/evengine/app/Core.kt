@@ -95,7 +95,7 @@ object Core {
         Profiles.load(app)
         hub = SensorHub(prefs)
         _settings.value = load()
-        vehicle.setProfile(Profiles.byId(_settings.value.profile))
+        vehicle.selectProfile(Profiles.byId(_settings.value.profile))
         synth.setProfile(Profiles.byId(_settings.value.profile))
         applySettings()
         log("EV Engine ready. ${Profiles.list.size} vehicles (profiles v${Profiles.version})")
@@ -122,7 +122,7 @@ object Core {
             .putString("cat", s.cat).apply()
         if (s.profile != old.profile) {
             val p = Profiles.byId(s.profile)
-            vehicle.setProfile(p); synth.setProfile(p)
+            vehicle.selectProfile(p); synth.setProfile(p)
         }
         applySettings()
         if (running && (s.source != old.source || s.gps != old.gps)) restartSources()

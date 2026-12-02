@@ -46,7 +46,7 @@ class Vehicle {
 
     val on: Boolean get() = ignT >= 0
 
-    fun setProfile(p: Profile) { profile = p; gear = 0 }
+    fun selectProfile(p: Profile) { profile = p; gear = 0 }
     fun start() { ignT = 0.0; rpm = 0.0 }
     fun stop() { ignT = -1.0; rpm = 0.0; load = 0.0 }
     fun resetSpeed() { v = 0.0; gear = 0 }
