@@ -112,15 +112,23 @@ class BleLink(
     private val cb = object : BluetoothGattCallback() {
         override fun onConnectionStateChange(g: BluetoothGatt, status: Int, newState: Int) {
             if (newState == BluetoothProfile.STATE_CONNECTED) {
-                log("Connected, requesting fast connection and discovering services…")
+                log("Connected. Requesting fast link and larger packets…")
                 g.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_HIGH)
-                g.discoverServices()
+                // Bigger MTU lets the sensor batch several samples per packet. Services are discovered
+                // once the MTU exchange finishes (or right away if the request is refused).
+                if (!g.requestMtu(185)) g.discoverServices()
             } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
                 log("Disconnected (status $status)")
                 g.close()
                 if (gatt === g) gatt = null
                 if (!stopped) { onState("reconnecting"); retryLater() }
             }
+        }
+
+        override fun onMtuChanged(g: BluetoothGatt, mtu: Int, status: Int) {
+            log("MTU = $mtu (status $status). Discovering services…")
+            g.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_HIGH)
+            g.discoverServices()
         }
 
         override fun onServicesDiscovered(g: BluetoothGatt, status: Int) {
@@ -154,20 +162,41 @@ class BleLink(
         }
     }
 
+    /** v2 batched packet: u16 t0, u8 n, u8 period_ms, n x 6 x i16, u16 speed. 16-byte v1 still accepted. */
     private fun parse(b: ByteArray) {
-        if (b.size < 16) { log("Bad packet: ${b.size} bytes"); return }
         val bb = ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN)
         val mg = { o: Int -> bb.getShort(o) / 1000.0 * G }
         val dps = { o: Int -> bb.getShort(o) * 0.1 * Math.PI / 180.0 }
-        val sp = bb.getShort(12).toInt() and 0xFFFF
-        val ms = bb.getShort(14).toInt() and 0xFFFF
-        if (devT >= 0) t += ((ms - devT) and 0xFFFF) / 1000.0
-        devT = ms
+
+        if (b.size == 16) {
+            val sp = bb.getShort(12).toInt() and 0xFFFF
+            val ms = bb.getShort(14).toInt() and 0xFFFF
+            if (devT >= 0) t += ((ms - devT) and 0xFFFF) / 1000.0
+            devT = ms
+            count++
+            if (count == 1) log("First packet received (legacy format).")
+            hub.ingest(t, doubleArrayOf(mg(0), mg(2), mg(4)), doubleArrayOf(dps(6), dps(8), dps(10)), if (sp == 0xFFFF) null else sp * 0.1 / 3.6)
+            return
+        }
+
+        if (b.size < 18) { log("Bad packet: ${b.size} bytes"); return }
+        val t0 = bb.getShort(0).toInt() and 0xFFFF
+        val n = b[2].toInt() and 0xFF
+        val period = (b[3].toInt() and 0xFF) / 1000.0
+        if (b.size != 4 + 12 * n + 2) { log("Bad packet: ${b.size} bytes for $n samples (MTU too small?)"); return }
         count++
-        if (count == 1) log("First packet received. Data is flowing.")
-        hub.ingest(
-            t, doubleArrayOf(mg(0), mg(2), mg(4)), doubleArrayOf(dps(6), dps(8), dps(10)),
-            if (sp == 0xFFFF) null else sp * 0.1 / 3.6,
-        )
+        if (count == 1) log("First packet received: $n samples every ${(period * 1000).toInt()} ms. Data is flowing.")
+        if (devT >= 0) t += ((t0 - devT) and 0xFFFF) / 1000.0
+        devT = t0
+        val sp = bb.getShort(4 + 12 * n).toInt() and 0xFFFF
+        for (i in 0 until n) {
+            val o = 4 + 12 * i
+            hub.ingest(
+                t + i * period,
+                doubleArrayOf(mg(o), mg(o + 2), mg(o + 4)),
+                doubleArrayOf(dps(o + 6), dps(o + 8), dps(o + 10)),
+                if (i == n - 1 && sp != 0xFFFF) sp * 0.1 / 3.6 else null,
+            )
+        }
     }
 }

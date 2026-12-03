@@ -349,7 +349,7 @@ private fun SourceCard(s: Settings, ui: UiState, acc: Color) {
                     drawRect(acc.copy(alpha = 0.85f), Offset(if (frac >= 0) mid else mid + frac * mid, 0f), Size(abs(frac) * mid, size.height))
                     drawLine(LINE, Offset(mid, 0f), Offset(mid, size.height), 2f)
                 }
-                Text("${if (ui.aFwd >= 0) "+" else ""}${"%.1f".format(ui.aFwd)} m/s²", Modifier.align(Alignment.Center), fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = Color.White)
+                Text(if (ui.calibrated) "${if (ui.aFwd >= 0) "+" else ""}${"%.1f".format(ui.aFwd)} m/s²" else "Calibrate to see acceleration", Modifier.align(Alignment.Center), fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = Color.White)
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 OutlinedButton(onClick = { Core.startCalibration() }) { Text("Calibrate") }

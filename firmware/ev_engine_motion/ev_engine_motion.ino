@@ -1,27 +1,29 @@
 /*
-  EV Engine – ESP32-C3 motion sensor
-  ----------------------------------
-  Reads an MPU-6050 (accelerometer + gyro) over I2C and streams it to the EV Engine web app
-  over BLE at 50 Hz. Optionally measures wheel speed from a hall/reed pulse input, which gives
-  the app a real speed (an accelerometer alone cannot: integrating acceleration drifts).
+  GhostTorque – ESP32 motion sensor (v2: batched, 100 Hz)
+  --------------------------------------------------------
+  Reads an MPU-6050/6500 over I2C at 100 Hz and streams it to the GhostTorque app over BLE.
 
-  Wiring (default ESP32-C3 pins, change below if your board differs)
-      MPU-6050 VCC -> 3V3      GND -> GND
-      MPU-6050 SDA -> GPIO21 (D21) / GPIO8 on C3     SCL -> GPIO22 (D22) / GPIO9 on C3
-      Wheel sensor (optional)  signal -> GPIO WHEEL_PIN (to GND via the sensor, uses INPUT_PULLUP)
+  Why batched: a BLE link often delivers only ~5-20 notifications per second. Sending one sample per
+  notification therefore capped the data at that rate. Now each notification carries several
+  samples (BATCH), so 100 Hz of data still arrives even over a slow link.
 
-  Build: Arduino IDE / arduino-cli with the "esp32" core (2.x or 3.x), board "ESP32C3 Dev Module".
-         No extra libraries needed (BLE + Wire ship with the core).
-         Enable "USB CDC On Boot" if you want Serial logs.
+  Wiring
+      MPU VCC -> 3V3     GND -> GND
+      MPU SDA -> GPIO21 (D21) on ESP32 DevKit / GPIO8 on ESP32-C3
+      MPU SCL -> GPIO22 (D22) on ESP32 DevKit / GPIO9 on ESP32-C3
+      Wheel sensor (optional) -> WHEEL_PIN (to GND via the sensor, uses INPUT_PULLUP)
 
-  IMPORTANT: keep the board still for ~1 s after power-up; the gyro bias is measured then.
-  Mount it rigidly in the vehicle in ANY orientation; the app learns the forward direction
-  during its calibration step.
+  Build: Arduino IDE / arduino-cli, "esp32" core 2.x or 3.x, board "ESP32 Dev Module" (or ESP32C3 Dev Module).
+  Serial (115200) prints one status line per second: link MTU, batch size, packets and samples per second.
+  Keep the board still ~1 s after power-up (gyro bias).
 
-  Packet (16 bytes, little-endian) – must match js/ble.js
-      int16 ax, ay, az   milli-g          int16 gx, gy, gz  0.1 deg/s
-      uint16 speed       0.1 km/h, 0xFFFF = no wheel sensor
-      uint16 t           millis() & 0xFFFF
+  Packet v2 (little-endian):
+      uint16 t0           device millis() of the first sample
+      uint8  n            number of samples
+      uint8  period_ms    spacing between samples
+      n x { int16 ax ay az (milli-g), int16 gx gy gz (0.1 deg/s) }      12 bytes each
+      uint16 speed        0.1 km/h from the wheel sensor, 0xFFFF = none
+  Length = 4 + 12*n + 2. (The old 16-byte single-sample packet is still understood by the apps.)
 */
 
 #include <Wire.h>
@@ -31,7 +33,6 @@
 #include <BLE2902.h>
 
 // ───────────── configuration ─────────────
-// I2C pins are picked by chip: classic ESP32 (DevKit) = SDA 21 / SCL 22, ESP32-C3 = SDA 8 / SCL 9.
 #if CONFIG_IDF_TARGET_ESP32C3
 static const int      PIN_SDA          = 8;
 static const int      PIN_SCL          = 9;
@@ -40,50 +41,61 @@ static const int      PIN_SDA          = 21;
 static const int      PIN_SCL          = 22;
 #endif
 static const uint8_t  MPU_ADDR         = 0x68;      // 0x69 if AD0 is pulled high
-static const uint32_t SAMPLE_PERIOD_US = 20000;     // 50 Hz
+static const uint32_t SAMPLE_PERIOD_US = 10000;     // 100 Hz sampling
+static const int      TARGET_BATCH     = 5;         // samples per notification (5 -> 20 packets/s, 50 ms latency)
+static const int      MAX_BATCH        = 10;
 
 static const int      WHEEL_PIN        = -1;        // set a GPIO number to enable wheel speed
-static const float    WHEEL_CIRC_M     = 2.0f;      // wheel circumference in metres
-static const int      PULSES_PER_REV   = 1;         // magnets / teeth per wheel revolution
+static const float    WHEEL_CIRC_M     = 2.0f;
+static const int      PULSES_PER_REV   = 1;
 
 #define SERVICE_UUID "e5a10001-7d3b-4c1e-9a52-6a3f0c1b2d00"
 #define MOTION_UUID  "e5a10002-7d3b-4c1e-9a52-6a3f0c1b2d00"
 #define DEVICE_NAME  "EV-Engine-Motion"
 
-// MPU-6050 scale: ±8 g (4096 LSB/g), ±500 dps (65.5 LSB/dps)
-static const float ACC_LSB_PER_G   = 4096.0f;
+// MPU scale: +-4 g (8192 LSB/g, finer than +-8 g; a bike/EV rarely exceeds 1 g), +-500 dps (65.5 LSB/dps)
+static const float ACC_LSB_PER_G    = 8192.0f;
 static const float GYRO_LSB_PER_DPS = 65.5f;
 
 // ───────────── state ─────────────
 BLECharacteristic *motionChar = nullptr;
 volatile bool connected = false;
+volatile uint16_t attMtu = 23;
 float gyroBias[3] = {0, 0, 0};
 uint32_t nextSampleUs = 0;
 
+struct Sample { int16_t a[3]; int16_t g[3]; };
+Sample batchBuf[MAX_BATCH];
+int nBuf = 0;
+uint16_t batchT0 = 0;
+
 volatile uint32_t lastPulseUs = 0;
 volatile uint32_t pulsePeriodUs = 0;
-
-struct __attribute__((packed)) Packet {
-  int16_t ax, ay, az;
-  int16_t gx, gy, gz;
-  uint16_t speed;
-  uint16_t t;
-};
+uint32_t statPackets = 0, statSamples = 0, statLast = 0;
 
 void IRAM_ATTR onWheelPulse() {
   uint32_t now = micros();
   uint32_t dt = now - lastPulseUs;
-  if (dt > 3000) {            // 3 ms debounce
-    pulsePeriodUs = dt;
-    lastPulseUs = now;
-  }
+  if (dt > 3000) { pulsePeriodUs = dt; lastPulseUs = now; }
 }
 
 class ServerCb : public BLEServerCallbacks {
-  void onConnect(BLEServer *) override { connected = true; }
+  void onConnect(BLEServer *server, esp_ble_gatts_cb_param_t *param) override {
+    connected = true;
+    attMtu = 23;
+    // Ask the phone for a fast link: 7.5-15 ms interval, no latency, 2 s supervision timeout.
+    server->updateConnParams(param->connect.remote_bda, 0x06, 0x0C, 0, 200);
+    Serial.println("[BLE] client connected, requested fast connection interval");
+  }
   void onDisconnect(BLEServer *) override {
     connected = false;
+    nBuf = 0;
+    Serial.println("[BLE] disconnected, advertising again");
     BLEDevice::startAdvertising();
+  }
+  void onMtuChanged(BLEServer *, esp_ble_gatts_cb_param_t *param) override {
+    attMtu = param->mtu.mtu;
+    Serial.printf("[BLE] MTU = %u\n", (unsigned)attMtu);
   }
 };
 
@@ -114,8 +126,9 @@ void mpuInit() {
   mpuWrite(0x6B, 0x00);   // wake up
   delay(50);
   mpuWrite(0x1A, 0x03);   // digital low-pass ~44 Hz (kills vibration)
-  mpuWrite(0x1B, 0x08);   // gyro ±500 dps
-  mpuWrite(0x1C, 0x10);   // accel ±8 g
+  mpuWrite(0x19, 0x04);   // sample-rate divider (internal 1 kHz / 5 = 200 Hz) so every read is fresh
+  mpuWrite(0x1B, 0x08);   // gyro +-500 dps
+  mpuWrite(0x1C, 0x08);   // accel +-4 g
 }
 
 void calibrateGyro() {
@@ -124,13 +137,43 @@ void calibrateGyro() {
   int got = 0;
   for (int i = 0; i < N; i++) {
     int16_t r[6];
-    if (mpuReadRaw(r)) {
-      sum[0] += r[3]; sum[1] += r[4]; sum[2] += r[5];
-      got++;
-    }
+    if (mpuReadRaw(r)) { sum[0] += r[3]; sum[1] += r[4]; sum[2] += r[5]; got++; }
     delay(5);
   }
   if (got > 0) for (int i = 0; i < 3; i++) gyroBias[i] = (float)(sum[i] / got);
+}
+
+uint16_t wheelSpeedTenthKmh() {
+  if (WHEEL_PIN < 0) return 0xFFFF;
+  noInterrupts();
+  uint32_t last = lastPulseUs;
+  uint32_t period = pulsePeriodUs;
+  interrupts();
+  if (period == 0 || (micros() - last) > 1500000UL) return 0;
+  float kmh = (WHEEL_CIRC_M / ((period / 1e6f) * PULSES_PER_REV)) * 3.6f;
+  if (kmh > 6000.0f) kmh = 6000.0f;
+  return (uint16_t)(kmh * 10.0f);
+}
+
+static inline void put16(uint8_t *p, int &i, int16_t v) { p[i++] = (uint8_t)(v & 0xFF); p[i++] = (uint8_t)((v >> 8) & 0xFF); }
+
+void sendBatch() {
+  if (nBuf == 0) return;
+  uint8_t pkt[4 + 12 * MAX_BATCH + 2];
+  int i = 0;
+  put16(pkt, i, (int16_t)batchT0);
+  pkt[i++] = (uint8_t)nBuf;
+  pkt[i++] = (uint8_t)(SAMPLE_PERIOD_US / 1000);
+  for (int s = 0; s < nBuf; s++) {
+    for (int k = 0; k < 3; k++) put16(pkt, i, batchBuf[s].a[k]);
+    for (int k = 0; k < 3; k++) put16(pkt, i, batchBuf[s].g[k]);
+  }
+  put16(pkt, i, (int16_t)wheelSpeedTenthKmh());
+  motionChar->setValue(pkt, i);
+  motionChar->notify();
+  statPackets++;
+  statSamples += nBuf;
+  nBuf = 0;
 }
 
 void setup() {
@@ -150,6 +193,7 @@ void setup() {
   }
 
   BLEDevice::init(DEVICE_NAME);
+  BLEDevice::setMTU(185);   // allow big notifications; the phone negotiates the final value
   BLEServer *server = BLEDevice::createServer();
   server->setCallbacks(new ServerCb());
   BLEService *svc = server->createService(SERVICE_UUID);
@@ -163,20 +207,7 @@ void setup() {
   BLEDevice::startAdvertising();
 
   nextSampleUs = micros();
-  Serial.println("EV Engine motion sensor ready");
-}
-
-uint16_t wheelSpeedTenthKmh() {
-  if (WHEEL_PIN < 0) return 0xFFFF;
-  noInterrupts();
-  uint32_t last = lastPulseUs;
-  uint32_t period = pulsePeriodUs;
-  interrupts();
-  if (period == 0 || (micros() - last) > 1500000UL) return 0;      // stopped
-  float mps = WHEEL_CIRC_M / ((period / 1e6f) * PULSES_PER_REV);
-  float kmh = mps * 3.6f;
-  if (kmh > 6000.0f) kmh = 6000.0f;
-  return (uint16_t)(kmh * 10.0f);
+  Serial.println("GhostTorque motion sensor ready (100 Hz, batched)");
 }
 
 void loop() {
@@ -185,7 +216,7 @@ void loop() {
   nextSampleUs += SAMPLE_PERIOD_US;
   if ((int32_t)(now - nextSampleUs) > 0) nextSampleUs = now + SAMPLE_PERIOD_US;   // fell behind
 
-  if (!connected) return;
+  if (!connected) { nBuf = 0; return; }
 
   int16_t r[6];
   if (!mpuReadRaw(r)) {
@@ -194,16 +225,23 @@ void loop() {
     return;
   }
 
-  Packet p;
-  p.ax = (int16_t)lroundf(r[0] * 1000.0f / ACC_LSB_PER_G);
-  p.ay = (int16_t)lroundf(r[1] * 1000.0f / ACC_LSB_PER_G);
-  p.az = (int16_t)lroundf(r[2] * 1000.0f / ACC_LSB_PER_G);
-  p.gx = (int16_t)lroundf((r[3] - gyroBias[0]) * 10.0f / GYRO_LSB_PER_DPS);
-  p.gy = (int16_t)lroundf((r[4] - gyroBias[1]) * 10.0f / GYRO_LSB_PER_DPS);
-  p.gz = (int16_t)lroundf((r[5] - gyroBias[2]) * 10.0f / GYRO_LSB_PER_DPS);
-  p.speed = wheelSpeedTenthKmh();
-  p.t = (uint16_t)(millis() & 0xFFFF);
+  if (nBuf == 0) batchT0 = (uint16_t)(millis() & 0xFFFF);
+  Sample &s = batchBuf[nBuf++];
+  for (int k = 0; k < 3; k++) {
+    s.a[k] = (int16_t)lroundf(r[k] * 1000.0f / ACC_LSB_PER_G);
+    s.g[k] = (int16_t)lroundf((r[3 + k] - gyroBias[k]) * 10.0f / GYRO_LSB_PER_DPS);
+  }
 
-  motionChar->setValue((uint8_t *)&p, sizeof(p));
-  motionChar->notify();
+  int maxByMtu = ((int)attMtu - 3 - 6) / 12;              // samples that fit in one notification
+  int target = TARGET_BATCH < maxByMtu ? TARGET_BATCH : maxByMtu;
+  if (target < 1) target = 1;
+  if (nBuf >= target) sendBatch();
+
+  uint32_t ms = millis();
+  if (ms - statLast >= 1000) {
+    Serial.printf("[stat] mtu=%u batch=%d  packets/s=%lu  samples/s=%lu  acc[mg] %d %d %d\n",
+                  (unsigned)attMtu, target, (unsigned long)statPackets, (unsigned long)statSamples,
+                  s.a[0], s.a[1], s.a[2]);
+    statPackets = 0; statSamples = 0; statLast = ms;
+  }
 }

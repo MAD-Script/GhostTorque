@@ -421,7 +421,9 @@ function frame(now) {
   const frac = Math.max(-1, Math.min(1, a / 6));
   el.aBar.style.left = frac >= 0 ? '50%' : `${50 + frac * 50}%`;
   el.aBar.style.width = `${Math.abs(frac) * 50}%`;
-  el.aTxt.textContent = `${a >= 0 ? '+' : ''}${a.toFixed(1)} m/s²`;
+  el.aTxt.textContent = settings.source !== 'manual' && !hub.calibrated
+    ? 'Calibrate to see acceleration'
+    : `${a >= 0 ? '+' : ''}${a.toFixed(1)} m/s²`;
 
   // calibration sheet
   const cs = hub.cal.state;
